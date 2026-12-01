@@ -7,6 +7,7 @@
 
 #pragma pack(push, 1) 
 
+
 typedef struct
 {
 	// Head
@@ -85,6 +86,44 @@ enum e_sdo_subindex : uint8_t
     CMD_ENABLE = 0X03          //禁用/使能SDO
 };
 
+enum error_code : uint8_t
+{
+    ERX_01 = 0X00,       //编码器故障 ABZ报警
+    ERX_02 = 0X01,       //编码器故障 UVW报警
+    ERX_03 = 0X03,       //位置超差
+    ERX_04 = 0X04,       //失速
+    ERX_05 = 0X05,       //电流采样故障
+    ERX_06 = 0X06,       //过载
+    ERX_07 = 0X07,       //欠压
+    ERX_08 = 0X08,       //过压
+    ERX_09 = 0X09,       //过流
+    ERX_0A = 0X0A,       //放电报警瞬时功率大
+    ERX_0B = 0X0B,       //放电回路频繁动作平均功率大
+    ERX_0C = 0X0C,       //参数读写异常
+    ERX_0D = 0X0D,       //输入口功能定义重复
+    ERX_0E = 0X0E,       //通信看门狗触发
+    ERX_0F = 0X0F,       //电机过温报警
+    ERX_12 = 0X12,       //驱动器过温
+    ERX_13 = 0X13        //绝对值电池欠压
+
+
+};
+
+enum canopen_offset : uint32_t
+{
+    BROADCAST = 0X00,
+    ERR_OFFSET = 0X80,
+    RECV_OFFSET = 0X580,
+    SEND_OFFSET = 0X600
+    
+};
+
+enum curr_mode : uint32_t
+{
+    CURR_POS_MODE = 0,
+    CURR_VEL_MODE = 1,
+    CURR_NONE = 99
+};
 
 
 #define Motor_Device_Init_SenChuang  [](shared_ptr<Device_class> Device, YAML::Node *Node) -> int\
@@ -112,8 +151,8 @@ enum e_sdo_subindex : uint8_t
 class Motor_SenChuang : private Robot_Hardware
 {
 private:
-    int32_t m_target_P = 0;            // 目标位置
-    int32_t m_target_V = 0;            // 目标速度
+    float m_target_P = 0;            // 目标位置
+    float m_target_V = 0;            // 目标速度
 
     uint32_t m_pos_pro_vel = 1000;     //位置模式轮廓速度
     uint32_t m_pos_pro_acc = 100;      //位置模式轮廓加速度
@@ -123,13 +162,15 @@ private:
 
     uint32_t m_vel_pro_acc = 1000;     //速度模式轮廓加速度
     uint32_t m_vel_pro_dec = 1000;     //速度模式轮廓减速度
+
+    uint32_t m_curr_mode = CURR_NONE;         //当前运行模式
     
     
 
 
 
 public:
-    std::shared_ptr<Device_class> s_device;
+    std::shared_ptr<Device_class> m_device;
 
      /**
      * @brief 上电初始化 依次写入 0x06，0x07，0x0F
@@ -180,11 +221,13 @@ public:
     */
     int Get_Motor_FB_Data(shared_ptr<Device_class> Device_P, float *P, float *V, float *F);
 
-    //  /**
-    //  * @brief 读取电机温度
-    //  * @param Temp 温度值，单位摄氏度
-    // */
-    // int Get_Motor_Temp(shared_ptr<Device_class> Device_P, float *Temp);
+
+    /**
+     * @brief 获取错误状态
+     *  @param error_status 错误状态
+     * 
+    */
+    int Get_Motor_Error_Status(shared_ptr<Device_class> Device_P, uint32_t *error_status);
 
 
     /**
@@ -198,88 +241,6 @@ public:
     */
     int Motor_Top_Frame_Analyze(volatile u8 *Can_Frame);
 
-    // // /**
-    // //  * @brief 设置电机CAN ID 保存到flash
-    // //  * @param new_id 新的CAN ID
-    // //  * @param save_to_flash 是否保存到flash  需要在停止状态下执行
-    // // */
-
-    // // int Set_Can_Id(shared_ptr<Device_Struct> Device_P, u32 new_id);
-
-    // /**
-    //  * @brief 设置位置环KP
-    //  * @param kp 比例增益
-    //  */
-    // int Set_Pos_KP(shared_ptr<Device_class> device, int kp);
-
-    // /**
-    //  * @brief 设置位置环KD
-    //  * @param kd 微分增益
-    //  */
-    // int Set_Pos_KD(shared_ptr<Device_class> device, int kd);
-
-    //  /**
-    //  * @brief 设置速度环KP
-    //  * @param kp 比例增益
-    //  */
-    // int Set_Vel_KP(shared_ptr<Device_class> device, int kp);
-
-    // /**
-    //  * @brief 设置速度环KI
-    //  * @param ki 积分增益
-    //  */
-    // int Set_Vel_KI(shared_ptr<Device_class> device, int ki);
-
-    // /**
-    //  * @brief 设置电流环KD
-    //  * @param kd 微分增益
-    //  */
-    // int Set_Cur_KP(shared_ptr<Device_class> device, int kp);
-
-    //  /**
-    //  * @brief 设置电流环Ki
-    //  * @param ki 积分增益
-    //  */
-    // int Set_Cur_KI(shared_ptr<Device_class> device, int ki);
-
-
-    // /**
-    //  * @brief 设置电机在位置模式下的正向速度
-    //  * @param Vel_Rad_S 速度值，单位度每秒
-    // */
-    // int Set_Forward_Vel(shared_ptr<Device_class> Device_P, float Vel_Rad_S);
-
-    // /**
-    //  * @brief 设置电机在位置模式下的反向速度
-    //  * @param Vel_Rad_S 速度值，单位度每秒
-    // */
-    // int Set_Backward_Vel(shared_ptr<Device_class> Device_P, float Vel_Rad_S);
-
-    // /**
-    //  * @brief 保存设置参数到flash
-    // */
-    // int Save_To_Flash(shared_ptr<Device_class> device);
-
-
-    // /*
-    //     * @brief 获取电机报错状态
-    //     * @param error_status 报错状态，0表示无报错，非0表示有报错  
-    // */
-    // int Get_Motor_Error_Status(shared_ptr<Device_class> device, uint32_t *error_status);
-
-
-    // /*
-    //     * @brief 清除电机报错状态
-    //     * @param device 设备指针
-    // */
-    // int Clear_Motor_Error_Status(shared_ptr<Device_class> Device_P);
-
-
-    //  /*
-    //     * @brief 检查电机连通状态
-    //     * @param status 连通状态  
-    // */
-    // int Check_Motor_Link(shared_ptr<Device_class> Device_P);
 
 
     ~Motor_SenChuang();

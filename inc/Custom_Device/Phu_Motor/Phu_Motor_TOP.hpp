@@ -120,6 +120,7 @@ enum Phu_CMD{
     Motor_Rated_Moment          =   0x2087,
     Read_Torque                 =   0x27BD,
     Save_Para                   =   0x2130,
+    Gravity_Compensation        =   0x252A,
 };
 
 typedef struct Phu_Motor_SDO
@@ -134,6 +135,17 @@ typedef struct Phu_Motor_SDO
     u8 Object_sub_index;
     u8 data[4];
 }Phu_Motor_SDO;
+
+typedef struct Phu_Motor_PDO
+{
+    u16 Can_Id;
+	u16 Len;
+	u16 Flag;
+
+	// DATA
+    u8 data[8];
+    
+}Phu_Motor_PDO;
 
 class Phu_Motor : private Robot_Hardware
 {
@@ -151,6 +163,7 @@ public:
     int     start_lock      = 0;
     int     PhuMotor_Mode   = 0;
     int     plrhu_rated_moment  =   0;
+    int     plrhu_Motor_Rated_Torque    = 0;
 
     u32     sdo_config_delay = 0;
     u32     sdo_readdata_delay = 0;
@@ -283,6 +296,12 @@ private:
 
 
     int Set_CSF_PDO(shared_ptr<Device_class> Device_P);
+
+
+    int Set_MIT_PDO(shared_ptr<Device_class> Device_P);
+
+
+    int Set_ReadData_PDO(shared_ptr<Device_class> Device_P);
 };
 
 

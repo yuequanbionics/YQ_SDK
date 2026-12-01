@@ -430,7 +430,8 @@ int hardware_init(const string& ADDR, const string& Config)
         // for(double i = 0; i <= 1.0; i += step){
         //     double k = 0.5 - 0.5 * cos(3.1415926 * i);
         //     #ifdef TEST_Ctl_Pos_left_wrist_yaw_N15
-        //         right_shoulder_pitch_N21_Ctl->Get_Motor_FB_Data(right_shoulder_pitch_N21, &Get_right_shoulder_pitch_N21[0], &Get_right_shoulder_pitch_N21[1], &Get_right_shoulder_pitch_N21[2], &Get_right_shoulder_pitch_N21[3], NULL);
+                // right_shoulder_pitch_N21_Ctl->Get_Motor_FB_Data(right_shoulder_pitch_N21, &Get_right_shoulder_pitch_N21[0], &Get_right_shoulder_pitch_N21[1], &Get_right_shoulder_pitch_N21[2]);
+                // printf("%f\r\n", Get_right_shoulder_pitch_N21[0]);
         //         left_shoulder_pitch_N11_Ctl->Get_Motor_FB_Data(left_shoulder_pitch_N11, &Get_left_shoulder_pitch_N11[0], &Get_left_shoulder_pitch_N11[1], &Get_left_shoulder_pitch_N11[2], &Get_left_shoulder_pitch_N11[3], NULL);
         //         left_wrist_yaw_N15_Ctl->Get_Motor_FB_Data(left_wrist_yaw_N15, &Get_left_wrist_yaw_N15[0], &Get_left_wrist_yaw_N15[1], &Get_left_wrist_yaw_N15[2], &Get_left_wrist_yaw_N15[3], NULL);
         //         Lower_Limbs_Motor_Knee_N32_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Knee_N32, &Get_Lower_Limbs_Motor_Knee_N32[0], &Get_Lower_Limbs_Motor_Knee_N32[1], &Get_Lower_Limbs_Motor_Knee_N32[2], &Get_Lower_Limbs_Motor_Knee_N32[3], NULL);

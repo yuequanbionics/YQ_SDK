@@ -430,7 +430,7 @@ Base_Node:
     Range_Name: W_Bot
     DeviceType: Switch_Board 
     Id: 101
-    Rec_Id_Offest: [1408, 1024]
+    Rec_Id_Offest: [1408, 1024, 896, 640, 384]
     CH: Head_Flag_CH0
     IO_Mod: Main_CMD_IO_Mod_ETH_To_CAN
     PC_IP: *PC_IP
@@ -465,7 +465,7 @@ Base_Node:
       --: *Phu_Motor_Yaw
       --: *Rhu_Motor_Left_Arm
       --: *Rhu_Motor_Right_Arm
-      # --: *Rhu_Motor_Head
+      --: *Rhu_Motor_Head
       --: *Led_Belt_Shoulder_Config
       --: *Tape_Tho_IMU_Device
 
@@ -474,7 +474,7 @@ Base_Node:
     Range_Name: W_Bot
     DeviceType: Switch_Board 
     Id: 102
-    Rec_Id_Offest: [1408, 1024]
+    Rec_Id_Offest: [1408, 1024, 896, 640, 384]
     CH: Head_Flag_CH0
     IO_Mod: Main_CMD_IO_Mod_ETH_To_CAN
     PC_IP: *PC_IP

@@ -63,6 +63,7 @@ X_hand_Send_Data Send_Datas[6];
 X_hand_FB FB_Datas[6];
 
 map<u8, vector<u16>> g_sensor_data;
+map<u8, float> g_sensor_max_data;
 
 void Get_FB(void) {
     Motor_1_Control->Get_Motor_FB_Data(Motor_1_D, &FB_Datas[0].P, &FB_Datas[0].V, &FB_Datas[0].F, FB_Datas[0].temp, &FB_Datas[0].error);
@@ -246,19 +247,23 @@ void Tactile_Sensor_Init(void) {
 
 void Tactile_Sensor_Get_Data(void) {
     for (u8 sensor_id : kAllSensorIds) {
-        vector<u16> data = Tactile_Sensor_Control->Get_Stored_Sensor_Data(sensor_id);  // 读取传感器数据
-        if (data.empty()) {
+        vector<u16> data;
+        float max_value = 0.0f;
+        if (!Tactile_Sensor_Control->Get_Stored_Sensor_Frame(sensor_id, data, max_value)) {  // 获取传感器数据该与最大值
+            g_sensor_data.erase(sensor_id);
+            g_sensor_max_data.erase(sensor_id);
             cout << "  [" << hw_sensor_detail::FingerNameOf(sensor_id) << "] 数据为空或未收到数据。" << endl;
             continue;
         }
 
         g_sensor_data[sensor_id] = data;
+        g_sensor_max_data[sensor_id] = max_value;
 
         // cout << "已存储 " << g_sensor_data[sensor_id].size() << " 个数据点: [";
         // for (size_t i = 0; i < g_sensor_data[sensor_id].size(); ++i) {
         //     cout << g_sensor_data[sensor_id][i] << (i + 1 < g_sensor_data[sensor_id].size() ? ", " : "");
         // }
-        // cout << "]" << endl;
+        // cout << "]，最大值: " << g_sensor_max_data[sensor_id] << ",传感器ID: " << static_cast<int>(sensor_id) << "，名称: " << hw_sensor_detail::FingerNameOf(sensor_id) << endl;
     }
 }
 

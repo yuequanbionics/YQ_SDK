@@ -189,6 +189,16 @@ class Hw_Pressure_Sensor : private Robot_Hardware {
     std::vector<u16> Get_Stored_Sensor_Data(u8 sensor_id);
 
     /**
+     * @brief 获取指定传感器的点阵数据及其最大值
+     * @note  数据过期或无数据时返回 false，data 为空、max_value 为 0.0f
+     * @param sensor_id 传感器ID
+     * @param data 输出：点阵原始数据
+     * @param max_value 输出：该帧点阵数据的最大值
+     * @return 有有效数据返回 true，否则返回 false
+     */
+    bool Get_Stored_Sensor_Frame(u8 sensor_id, std::vector<u16>& data, float& max_value);
+
+    /**
      * @brief 获取数据存储统计信息
      * @return std::string 统计信息字符串
      */

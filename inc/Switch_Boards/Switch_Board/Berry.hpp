@@ -27,6 +27,8 @@ typedef enum {
     CMD_MKDIR_ALL,
     CMD_MKFS,
     CMD_CD,
+    CMD_MOVE,
+    CMD_CP,
     CMD_SET = 0xF0,
     CMD_SHELL_START = 0xFE,
     CMD_UNKNOWN = 0xFF

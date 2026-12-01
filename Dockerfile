@@ -37,21 +37,6 @@ RUN DEBIAN_FRONTEND=noninteractive TZ=Asia/Shanghai \
     libncurses5-dev:arm64 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY . .
-
-RUN rm -rf build lib/ubuntu20.04 lib/ubuntu22.04 lib/ubuntu24.04 bin/Tool/ubuntu20.04 bin/Tool/ubuntu22.04 bin/Tool/ubuntu24.04 || true && \
-    cd ./third_party && \
-    ./make_build.sh && \
-    cd .. && \
-    mkdir build && cd build && \
-    cmake .. && \
-    make -j12 && \
-    rm -rf ./* || true && \
-    cmake -DCMAKE_TOOLCHAIN_FILE=../config/cmake/aarch64-toolchain.cmake .. && \
-    make -j12
-
-
-
 WORKDIR /app
 COPY . /app
 
