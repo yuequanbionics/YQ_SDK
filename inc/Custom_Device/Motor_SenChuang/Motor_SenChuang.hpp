@@ -20,7 +20,7 @@ typedef struct
     uint16_t sdo_index;
     uint8_t  sdo_subindex;
     uint32_t sdo_data;
-} CMD_Data_Sc;
+} CMD_Data_Sc;               //canopen标准数据类型
 
 typedef struct
 {
@@ -32,7 +32,7 @@ typedef struct
 	// DATA
 
     uint16_t bc_data;
-} CMD_Data_Bc;
+} CMD_Data_Bc;              //canopen广播数据类型
 
 
 #pragma pack(pop) // 恢复默认的对齐设置
@@ -111,18 +111,18 @@ enum error_code : uint8_t
 
 enum canopen_offset : uint32_t
 {
-    BROADCAST = 0X00,
-    ERR_OFFSET = 0X80,
-    RECV_OFFSET = 0X580,
-    SEND_OFFSET = 0X600
+    BROADCAST = 0X00,       //广播id偏移量
+    ERR_OFFSET = 0X80,      //错误回复id偏移量
+    RECV_OFFSET = 0X580,    //数据回复id偏移量
+    SEND_OFFSET = 0X600     //数据发送id偏移量
     
 };
 
 enum curr_mode : uint32_t
 {
-    CURR_POS_MODE = 0,
-    CURR_VEL_MODE = 1,
-    CURR_NONE = 99
+    CURR_POS_MODE = 0,     //当前位置模式
+    CURR_VEL_MODE = 1,     //当前速度模式
+    CURR_NONE = 99         //当前模式未知
 };
 
 

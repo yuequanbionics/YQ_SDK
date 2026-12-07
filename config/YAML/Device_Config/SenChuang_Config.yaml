@@ -1,7 +1,7 @@
 config:
 
   SenChuang_Motor_config: &SenChuang_Motor_config
-    SenChuang_Pos_Pro_Vel: 1000
+    SenChuang_Pos_Pro_Vel: 2000
     SenChuang_Pos_Pro_Acc: 100
     SenChuang_Pos_Pro_Dec: 100
     SenChuang_Ratio_Num: 1

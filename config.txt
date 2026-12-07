@@ -16,6 +16,20 @@ ENABLE=1
 [Project]
 ENABLE=1
 
+[Project/Demo]
+ENABLE=1
+
+[Project/Demo/Switch_Boards]
+ENABLE=1
+
+[Project/Demo/Switch_Boards/Swtich_Board]
+ENABLE=1
+
+[Project/Demo/Switch_Boards/Swtich_Board/GPIO_Demo]
+ENABLE=1
+ENABLE_Switch_Board_GPIO_Demo=ON
+ENABLE_Switch_Board_GPIO_Demo_Debug=OFF
+
 [Project/IO_Board]
 ENABLE=1
 ENABLE_IO_Board=ON
