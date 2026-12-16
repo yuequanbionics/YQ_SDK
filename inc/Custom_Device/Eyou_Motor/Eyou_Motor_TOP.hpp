@@ -45,6 +45,14 @@
 
 #define ERROR_TEMP -125.0f
 
+enum Eyou_status{
+
+    motor_06 = 1, 
+    motor_07 = 2,
+    motor_0f = 3,
+
+};
+
 enum Eyou_CS_Data{
     Write_4_Byte_Data = 0x23,
     Write_3_Byte_Data = 0x27,
@@ -131,6 +139,7 @@ public:
     float motor_pos = 0.0;
     bool bigdelay = false;
     Eyou_Motor_Temp Motor_Temp_Data;
+    
     int Get_Eyou_Custom_Motor_Device_Data_From_Yaml_And_Init(shared_ptr<Device_class> Device, YAML::Node One_Node);
     int Eyou_Custom_Motor_Top_Frame_Analyze(shared_ptr<Device_class> Device, volatile u8 *Can_Frame);
     
@@ -194,6 +203,7 @@ public:
     void Eyou_Listen_CallBack(shared_ptr<Device_class> Device_P);
     void Eyou_Hold_Break(shared_ptr<Device_class> Device_P, u8 en);
     void Eyou_Get_Tem(shared_ptr<Device_class> Device_P);
+    void Eyou_Get_Status(shared_ptr<Device_class> Device_P);
 
 private:
     std::shared_ptr<Device_class> s_device;
@@ -205,6 +215,8 @@ private:
     int Motor_Reduction_Ratio = 0;
     /* 编码器输出分辨率 */
     float Encoder_Res = 0.0f;
+    u8 motor_gloa_status   = 0;
+    u8 motor_now_status     = 0;
     
     uint16_t Eyou_Kp = 0;
     float Speed_Angle_S = 0.0;

@@ -2,6 +2,7 @@
 #define ADC_H_
 
 #include "HARDWARE_TOP.hpp"
+#include "GPIO.hpp"
 #include "mcu_config_map.hpp"
 #include <array>
 #include <condition_variable>
@@ -9,18 +10,20 @@
 #include <functional>
 #include <mutex>
 
-/* SDK 与 MCU 使用相同字段顺序和固定宽度类型，按小端序传输结构体。 */
-
 // 包类型和控制动作，与 MCU 的 ADC_Plug_In.h 对应。
 #define ADCW_CMD_CONFIG 27u
 #define ADCW_CMD_CONTROL 28u
 
-/* Control_Cmd：ADCW_READ_ONCE 触发一批采样，ADCW_CONFIG 标识配置回执。 */
+/* Control_Cmd：配置拆分为基础参数包与单 Rank 参数包
+    ADCW_READ_ONCE 触发一批采样。 */
 enum ADCW_ControlCmd
 {
-    ADCW_CONFIG = 1u,
-    ADCW_READ_ONCE = 2u
+    ADCW_CONFIG_BASE = 1u,
+    ADCW_READ_ONCE = 2u,
+    ADCW_CONFIG_RANK = 3u
 };
+
+// 需要注意，不再使用 ADCW_CONFI，修改为ADCW_CONFIG_BASE
 
 enum ADCW_Status
 {
@@ -29,7 +32,7 @@ enum ADCW_Status
     ADCW_UNSUPPORTED = 2u,
     ADCW_HAL = 3u,
     ADCW_TIMEOUT = 4u, /* SDK 等待回包超时，不表示 MCU 已取消请求。 */
-    ADCW_UNAVAILABLE = 5u, /* MCU 实例未使能或未开启采样中断。 */
+    ADCW_UNAVAILABLE = 5u, /* MCU 实例未完成完整配置或未使能。 */
     ADCW_BUSY = 6u /* MCU 正在采样，或 SDK 发送函数返回失败。 */
 };
 
@@ -49,44 +52,53 @@ typedef struct
     uint32_t Offset;
 } ADCW_RankItem;
 
+/* 公共包头 8 字节，与全机帧头 Can_Id/Len/Flag/CRC8/Cmd 对齐。
+ * GPIO 初始化已与 ADC 配置包分离，由 SDK 内部逐引脚调用 C_GPIO::GPIOx_Init 下发。 */
+
+/* ADC_Config（基础参数子包）：SDK → MCU，Cmd=ADCW_CMD_CONFIG，Control_Cmd=ADCW_CONFIG_BASE，40 字节。 */
 typedef struct
 {
-    uint8_t Port; /* 'A'~'K' */
-    uint8_t Pin;  /* 0~15 */
-    uint16_t Pad; // 对齐填充，组包时置零。
-} ADCW_GpioItem;
-
-/* 公共包头 8 字节，与全机帧头 Can_Id/Len/Flag/CRC8/Cmd 对齐。 */
-
-/* ADC_Config：SDK → MCU，Cmd=ADCW_CMD_CONFIG，424 字节。
- * Ranks 数组顺序即 Rank 1~N；同一通道可占多个 Rank。 */
-typedef struct
-{
-    uint16_t Can_Id;       /* 0 */
-    uint16_t Len;          /* 2 */
-    uint16_t Flag;         /* 4 */
-    uint8_t CRC8;          /* 6，发送流程补 */
-    uint8_t Cmd;           /* 7 */
-    uint8_t ReservedHeader; /* 8，保留以对齐后续字段 */
-    uint8_t Instance;      /* 9，1~3 */
-    uint8_t Enable;        /* 10 */
-    uint8_t RankCount;     /* 11，1~16 */
-    uint8_t GpioCount;     /* 12，0~16 */
-    uint8_t IrqPreemptPriority; /* 13，ADC1/2 共用 ADC_IRQn */
-    uint8_t IrqSubPriority;     /* 14 */
-    uint8_t IrqEnable;          /* 15，0 关闭，1 开启 */
-    uint32_t RequestId;    /* 16 */
-    uint32_t ClockPrescaler;   /* 20 */
-    uint32_t Resolution;       /* 24 */
-    uint32_t LeftBitShift;     /* 28 */
-    uint32_t OversamplingMode; /* 32 */
+    uint16_t Can_Id;            /* 0 */
+    uint16_t Len;               /* 2 */
+    uint16_t Flag;              /* 4 */
+    uint8_t CRC8;               /* 6，发送流程补 */
+    uint8_t Cmd;                /* 7 */
+    uint8_t Control_Cmd;        /* 8，ADCW_CONFIG_BASE */
+    uint8_t Instance;           /* 9，1~3 */
+    uint8_t Enable;             /* 10 */
+    uint8_t RankCount;          /* 11，1~16 */
+    uint8_t IrqPreemptPriority; /* 12，ADC1/2 共用 ADC_IRQn */
+    uint8_t IrqSubPriority;     /* 13 */
+    uint8_t IrqEnable;          /* 14，0 关闭，1 开启 */
+    uint8_t Reserved;           /* 15，对齐填充 */
+    uint32_t RequestId;         /* 16 */
+    uint32_t ClockPrescaler;    /* 20 */
+    uint32_t Resolution;        /* 24 */
+    uint32_t LeftBitShift;      /* 28 */
+    uint32_t OversamplingMode;  /* 32 */
     uint32_t OversamplingRatio; /* 36 */
-    ADCW_RankItem Ranks[ADCW_RANK_MAX]; /* 40..359 */
-    ADCW_GpioItem Gpios[ADCW_GPIO_MAX]; /* 360..423 */
 } ADC_Config;
 
+/* ADC_RankConfig（单 Rank 通道子包）：SDK → MCU，Cmd=ADCW_CMD_CONFIG，Control_Cmd=ADCW_CONFIG_RANK，40 字节。
+ * 按 RankIndex = 0 .. RankCount-1 依次下发；MCU 收齐最后一项后执行校准与中断配置。 */
+typedef struct
+{
+    uint16_t Can_Id;     /* 0 */
+    uint16_t Len;        /* 2 */
+    uint16_t Flag;       /* 4 */
+    uint8_t CRC8;        /* 6，发送流程补 */
+    uint8_t Cmd;         /* 7 */
+    uint8_t Control_Cmd; /* 8，ADCW_CONFIG_RANK */
+    uint8_t Instance;    /* 9，1~3 */
+    uint8_t RankIndex;   /* 10，0 ~ RankCount-1 */
+    uint8_t RankCount;   /* 11，1~16 */
+    uint8_t Reserved[4]; /* 12..15，与 RequestId 对齐 */
+    uint32_t RequestId;  /* 16 */
+    ADCW_RankItem Rank;  /* 20..39 */
+} ADC_RankConfig;
+
 /* ADC_Control：84 字节，用于采样请求、采样结果和配置回执。
- * 采样请求/结果使用 Cmd=ADCW_CMD_CONTROL，配置回执使用 Cmd=ADCW_CMD_CONFIG。
+ * 采样请求/结果使用 Cmd=ADCW_CMD_CONTROL，配置回执使用 Cmd=ADCW_CMD_CONFIG（回显对应 Control_Cmd）。
  * MCU 逐 EOC 读取 DR；采样成功时按 Rank 顺序返回全部样本，失败时 SampleCount 为 0。
  * 配置回执不携带样本；读取请求的结果字段置零。 */
 typedef struct
@@ -109,26 +121,33 @@ typedef struct
 } ADC_Control;
 
 #define ADCW_CONFIG_SIZE ((uint16_t)sizeof(ADC_Config))
+#define ADCW_RANK_CONFIG_SIZE ((uint16_t)sizeof(ADC_RankConfig))
 #define ADCW_CONTROL_SIZE ((uint16_t)sizeof(ADC_Control))
-#define ADCW_MAX ADCW_CONFIG_SIZE
+#define ADCW_MAX ADCW_CONTROL_SIZE
 
 // index 从 0 开始，调用方取值范围为 0~15。
 uint32_t ADC_RankValue(unsigned index);
 
-// 应用配置类型；Configure 将配置编码为 ADC_Config 协议包。
+// 应用配置类型；Configure 在 SDK 内部拆分为 GPIO 初始化包 + ADC 基础包 + 逐项 Rank 包依次下发。
 struct ADC_RankInit
 {
-    uint32_t Rank = ADC_REGULAR_RANK_1; // 描述性字段，不参与编码；MCU 按数组位置分配 Rank 1~N。
+    uint32_t Rank = ADC_REGULAR_RANK_1; // 描述性字段，不参与编码；MCU 按下发序号分配 Rank 1~N。
     uint32_t Channel = 0;
     uint32_t SamplingTime = 0;
     uint32_t OffsetNumber = ADC_OFFSET_NONE;
     uint32_t Offset = 0;
 };
 
+/* 直接采用 STM32 官方 HAL 端口指针（如 GPIOF）与 GPIO_InitTypeDef（如 GPIO_PIN_11、GPIO_MODE_ANALOG）。 */
 struct ADC_GpioInit
 {
-    uint8_t Port = 0; // 'A'..'K'
-    uint8_t Pin = 0;  // 0..15
+    GPIO_TypeDef *Port = nullptr;
+    GPIO_InitTypeDef Init = {
+        0,
+        GPIO_MODE_ANALOG,
+        GPIO_NOPULL,
+        GPIO_SPEED_FREQ_LOW,
+        0};
 };
 
 struct ADC_InitConfig
@@ -149,8 +168,9 @@ struct ADC_InitConfig
     std::array<ADC_GpioInit, ADCW_GPIO_MAX> Gpios{}; // 重复通道只需初始化一次对应引脚。
 };
 
-// 编码配置，不校验参数；调用方须保证 RankCount 为 1~16、GpioCount 为 0~16。
-void ADC_EncodePacket(const ADC_InitConfig &config, ADC_Config &packet);
+// 编码拆分后的配置子包；调用方须保证 RankCount 为 1~16、rank_index < RankCount。
+void ADC_EncodeBasePacket(const ADC_InitConfig &config, ADC_Config &packet);
+void ADC_EncodeRankPacket(const ADC_InitConfig &config, uint8_t rank_index, ADC_RankConfig &packet);
 
 struct ADC_Result
 {
@@ -175,7 +195,7 @@ public:
     int Get_Yaml_And_Init(const shared_ptr<Device_class> &device, const YAML::Node &nodes);
     // ADC_S 固定配置 ADC1 / ADC_CHANNEL_2 / PF11，使用 Rank 1。
     int Init_Simple(const shared_ptr<Device_class> &device, const YAML::Node &node);
-    // 提交完整配置并等待回执；MCU 按配置重新初始化实例，不支持局部更新。
+    // 拆分为 GPIO 包 + ADC 基础包 + 逐项 Rank 包顺序发送并等待回执。
     int Configure(const shared_ptr<Device_class> &device, const ADC_InitConfig &config,
                   uint32_t timeout_ms = 1000);
     // 软件触发一批规则序列转换并等待结果；重复采样需由应用再次调用。
@@ -210,7 +230,7 @@ private:
     PendingRequest pending_;
     std::function<void(const ADC_Result &)> data_callback_;
 
-    // 两种包共用的发送和等待流程，调用方持有 request_mutex_。
+    // 各协议子包共用的发送和等待流程，调用方持有 request_mutex_。
     template <class Packet>
     int Exchange(const shared_ptr<Device_class> &device, Packet &packet, uint8_t operation,
                  uint32_t timeout_ms, ADC_Result &result);

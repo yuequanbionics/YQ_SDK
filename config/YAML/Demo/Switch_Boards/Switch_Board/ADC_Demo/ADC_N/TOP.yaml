@@ -1,0 +1,19 @@
+DriverVersion: 0.0.1
+
+# Log_Path: log_dir
+# Log_Name: name
+Log_Max_Size: 5
+# Debug_Level: debug
+# Debug_Level: info
+# Debug_Level: warn
+# Debug_Level: err
+# Debug_Level: critical
+# Debug_Level: _off
+
+Name: Motor
+PC_IP: &PC_IP 192.168.3.244
+Broadcast_IP: 192.168.3.255
+
+import:
+  ADC_Config: "config.yaml"
+  Motors: "Devices.yaml"

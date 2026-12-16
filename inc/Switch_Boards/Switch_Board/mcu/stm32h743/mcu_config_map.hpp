@@ -30,6 +30,8 @@ inline std::map<std::string, u32> MCU_Config_Map = {
             {"DMA_REQUEST_USART3_RX", DMA_REQUEST_USART3_RX},
             {"DMA_REQUEST_UART4_TX", DMA_REQUEST_UART4_TX},
             {"DMA_REQUEST_UART4_RX", DMA_REQUEST_UART4_RX},
+            {"DMA_REQUEST_UART8_TX", DMA_REQUEST_UART8_TX},
+            {"DMA_REQUEST_UART8_RX", DMA_REQUEST_UART8_RX},
             {"DMA1_Stream0", DMA1_Stream0_BASE},
             {"DMA1_Stream1", DMA1_Stream1_BASE},
             {"DMA1_Stream2", DMA1_Stream2_BASE},
@@ -50,6 +52,7 @@ inline std::map<std::string, u32> MCU_Config_Map = {
             {"USART2_IRQn", USART2_IRQn},
             {"USART3_IRQn", USART3_IRQn},
             {"UART4_IRQn", UART4_IRQn},
+            {"UART8_IRQn", UART8_IRQn},
             {"GPIOA",  GPIOA_BASE},
             {"GPIOB",  GPIOB_BASE},
             {"GPIOC",  GPIOC_BASE},
@@ -83,6 +86,8 @@ inline std::map<std::string, u32> MCU_Config_Map = {
             {"GPIO_AF7_USART2",  GPIO_AF7_USART2},
             {"GPIO_AF7_USART3",  GPIO_AF7_USART3},
             {"GPIO_AF8_UART4", GPIO_AF8_UART4},
+            {"GPIO_AF8_UART8", GPIO_AF8_UART8},
+
 
                /* ---------- FDCAN ---------- */
                /* FramFormat */

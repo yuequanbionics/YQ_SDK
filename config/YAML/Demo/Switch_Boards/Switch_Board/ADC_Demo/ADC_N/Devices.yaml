@@ -1,0 +1,74 @@
+Base_Node:
+  - Name: ADC_Demo
+    Range_Name: Motor
+    DeviceType: Switch_Board # Motor_Device IMU_Device Key_Device Switch_Board Custom_Device
+    Id: 101
+    # Rec_Id_Offest: [1536, 1024]
+    CH: Head_Flag_CH0
+    IO_Mod: Main_CMD_IO_Mod_ETH_To_CAN
+    PC_IP: *PC_IP
+    IP: 192.168.3.101
+    Port: 15000
+    Up_Data_Speed: 10000
+
+    DeviceConfig:
+      PrintMcuTaskStack: false
+      # ADC_N 完整多实例配置:
+      # 1. ADC1 与 ADC2 共用时钟分频和中断优先级, 修改时须保持一致
+      # 2. Rank 顺序按 ADC_ChannelConfig 列表顺序生效; 同一通道可重复占多个 Rank (1~16)
+      # 3. 同一物理引脚在 ADC_GPIOConfig 中只需配置一次
+      ADC_N:
+        - ADC_Instance: 1
+          ADC_EN: true
+          ADC_IrqEnable: true
+          ADC_IrqPreemptPriority: 5
+          ADC_IrqSubPriority: 0
+          ADC_Init: *ADC_Init_Default
+          ADC_ChannelConfig:
+            - ADC_Rank: ADC_REGULAR_RANK_1
+              ADC_Channel: ADC_CHANNEL_2              # PF11 (ADC1_INP2)
+              ADC_SamplingTime: ADC_SAMPLETIME_16CYCLES_5
+              ADC_OffsetNumber: ADC_OFFSET_NONE
+              ADC_Offset: 0
+            - ADC_Rank: ADC_REGULAR_RANK_2
+              ADC_Channel: ADC_CHANNEL_5              # PB1  (ADC1_INP5)
+              ADC_SamplingTime: ADC_SAMPLETIME_64CYCLES_5
+              ADC_OffsetNumber: ADC_OFFSET_NONE
+              ADC_Offset: 0
+          ADC_GPIOConfig:
+            - GPIO_Port: GPIOF
+              GPIO_Pin: GPIO_PIN_11
+            - GPIO_Port: GPIOB
+              GPIO_Pin: GPIO_PIN_1
+
+        - ADC_Instance: 2
+          ADC_EN: true
+          ADC_IrqEnable: true
+          ADC_IrqPreemptPriority: 5
+          ADC_IrqSubPriority: 0
+          ADC_Init: *ADC_Init_Default
+          ADC_ChannelConfig:
+            - ADC_Rank: ADC_REGULAR_RANK_1
+              ADC_Channel: ADC_CHANNEL_2              # PF13 (ADC2_INP2)
+              ADC_SamplingTime: ADC_SAMPLETIME_16CYCLES_5
+              ADC_OffsetNumber: ADC_OFFSET_NONE
+              ADC_Offset: 0
+          ADC_GPIOConfig:
+            - GPIO_Port: GPIOF
+              GPIO_Pin: GPIO_PIN_13
+
+        - ADC_Instance: 3
+          ADC_EN: true
+          ADC_IrqEnable: true
+          ADC_IrqPreemptPriority: 5
+          ADC_IrqSubPriority: 0
+          ADC_Init: *ADC_Init_Default
+          ADC_ChannelConfig:
+            - ADC_Rank: ADC_REGULAR_RANK_1
+              ADC_Channel: ADC_CHANNEL_1              # PC3_C (ADC3_INP1)
+              ADC_SamplingTime: ADC_SAMPLETIME_16CYCLES_5
+              ADC_OffsetNumber: ADC_OFFSET_NONE
+              ADC_Offset: 0
+          ADC_GPIOConfig:
+            - GPIO_Port: GPIOC
+              GPIO_Pin: GPIO_PIN_3

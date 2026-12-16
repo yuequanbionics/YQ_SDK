@@ -145,6 +145,7 @@ config:
       IO_Mod: Main_CMD_IO_Mod_CAN_ONLY
       DeviceConfig: 
         Motor_Mod: CSP
+        Phu_Motor_Sync_Device_ID: 11
         <<: *rhu20_motor_device_config
 
       # 左肩翻滚
@@ -214,16 +215,17 @@ config:
     - Name: right_shoulder_pitch_N21
       DeviceType: Phu_Custom_Motor_TOP
       Id: 21
-      CH: Head_Flag_Switch_CH1
+      CH: Head_Flag_Switch_CH2
       IO_Mod: Main_CMD_IO_Mod_CAN_ONLY
       DeviceConfig: 
         Motor_Mod: CSP
+        Phu_Motor_Sync_Device_ID: 21
         <<: *rhu20_motor_device_config
       # 右肩翻滚
     - Name: right_shoulder_roll_N22
       DeviceType: Phu_Custom_Motor_TOP
       Id: 22
-      CH: Head_Flag_Switch_CH1
+      CH: Head_Flag_Switch_CH2
       IO_Mod: Main_CMD_IO_Mod_CAN_ONLY
       DeviceConfig: 
         Motor_Mod: CSP
@@ -232,7 +234,7 @@ config:
     - Name: right_shoulder_yaw_N23
       DeviceType: Phu_Custom_Motor_TOP
       Id: 23
-      CH: Head_Flag_Switch_CH1
+      CH: Head_Flag_Switch_CH2
       IO_Mod: Main_CMD_IO_Mod_CAN_ONLY
       DeviceConfig: 
         Motor_Mod: CSP
@@ -242,7 +244,7 @@ config:
     - Name: right_elbow_N24
       DeviceType: Phu_Custom_Motor_TOP
       Id: 24
-      CH: Head_Flag_Switch_CH1
+      CH: Head_Flag_Switch_CH2
       IO_Mod: Main_CMD_IO_Mod_CAN_ONLY
       DeviceConfig: 
         Motor_Mod: CSP
@@ -252,7 +254,7 @@ config:
     - Name: right_wrist_yaw_N25
       DeviceType: Phu_Custom_Motor_TOP
       Id: 25
-      CH: Head_Flag_Switch_CH1
+      CH: Head_Flag_Switch_CH2
       IO_Mod: Main_CMD_IO_Mod_CAN_ONLY
       DeviceConfig: 
         Motor_Mod: CSP
@@ -261,7 +263,7 @@ config:
     - Name: right_wrist_pitch_N26
       DeviceType: Phu_Custom_Motor_TOP
       Id: 26
-      CH: Head_Flag_Switch_CH1
+      CH: Head_Flag_Switch_CH2
       IO_Mod: Main_CMD_IO_Mod_CAN_ONLY
       DeviceConfig: 
         Motor_Mod: CSP
@@ -271,7 +273,7 @@ config:
     - Name: right_wrist_roll_N27
       DeviceType: Phu_Custom_Motor_TOP
       Id: 27
-      CH: Head_Flag_Switch_CH1
+      CH: Head_Flag_Switch_CH2
       IO_Mod: Main_CMD_IO_Mod_CAN_ONLY
       DeviceConfig: 
         Motor_Mod: CSP
@@ -462,10 +464,9 @@ Base_Node:
           <<: *FD_Can_1M_5M
 
     child:
-      --: *Phu_Motor_Yaw
       --: *Rhu_Motor_Left_Arm
       --: *Rhu_Motor_Right_Arm
-      --: *Rhu_Motor_Head
+      # --: *Rhu_Motor_Head
       --: *Led_Belt_Shoulder_Config
       --: *Tape_Tho_IMU_Device
 
@@ -487,6 +488,7 @@ Base_Node:
           <<: *FD_Can_1M_5M
 
     child:
+      --: *Phu_Motor_Yaw
       --: *Phu_Motor_Roll
       --: *Phu_Motor_Hip
       --: *Phu_Motor_Knee

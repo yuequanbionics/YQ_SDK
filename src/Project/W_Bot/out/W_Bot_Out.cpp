@@ -196,17 +196,18 @@ Main_B *IO_Board_Control;
 
 float jia_pos[6];
 void Eyou_Thread(void) {
+    // usleep(1000000);
     while (1) {
-        Lower_Limbs_Motor_Ankel_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Ankel, &jia_pos[0], &jia_pos[1], &jia_pos[2], &jia_pos[3], NULL);
-        usleep(500);
-        Lower_Limbs_Motor_Knee_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Knee, &jia_pos[0], &jia_pos[1], &jia_pos[2], &jia_pos[3], NULL);
-        usleep(500);
-        Lower_Limbs_Motor_Hip_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Hip, &jia_pos[0], &jia_pos[1], &jia_pos[2], &jia_pos[3], NULL);
-        usleep(500);
-        Lower_Limbs_Motor_Waist_Roll_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Waist_Roll, &jia_pos[0], &jia_pos[1], &jia_pos[2], &jia_pos[3], NULL);
-        usleep(500);
-        Lower_Limbs_Motor_Waist_Yaw_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Waist_Yaw, &jia_pos[0], &jia_pos[1], &jia_pos[2], &jia_pos[3], NULL);
-        usleep(400000);
+        Lower_Limbs_Motor_Ankel_Ctl->Eyou_Get_Status(Lower_Limbs_Motor_Ankel);
+        usleep(10000);
+        Lower_Limbs_Motor_Knee_Ctl->Eyou_Get_Status(Lower_Limbs_Motor_Knee);
+        usleep(10000);
+        Lower_Limbs_Motor_Hip_Ctl->Eyou_Get_Status(Lower_Limbs_Motor_Hip);
+        usleep(10000);
+        Lower_Limbs_Motor_Waist_Roll_Ctl->Eyou_Get_Status(Lower_Limbs_Motor_Waist_Roll);
+        usleep(10000);
+        Lower_Limbs_Motor_Waist_Yaw_Ctl->Eyou_Get_Status(Lower_Limbs_Motor_Waist_Yaw);
+        usleep(100000);
     }
 }
 
@@ -564,6 +565,7 @@ int hardware_init(const string& ADDR, const string& Config)
 
 
     while (1) {
+        // usleep(10000000);
 
         // usleep(1000000);
 

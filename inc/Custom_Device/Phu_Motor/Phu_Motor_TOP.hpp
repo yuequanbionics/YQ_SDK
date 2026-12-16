@@ -37,6 +37,7 @@
                                     Device_Private_Class = nullptr;\
                                 }\
 
+
 enum Phu_CS_Data{
     Write_4_Byte_Data = 0x23,
     Write_3_Byte_Data = 0x27,
@@ -46,6 +47,7 @@ enum Phu_CS_Data{
     Read_Data         = 0x40,
 };
 
+
 enum Phu_Motor_Status{
     Phu_Motor_En            = 0x01,
     Phu_Motor_Disen         = 0x02,
@@ -53,10 +55,12 @@ enum Phu_Motor_Status{
     Phu_Motor_Close_Break   = 0x04,
 };
 
+
 enum Phu_Motor_Mode{
     CSP = 0,
     CSF = 1,
 };
+
 
 enum Phu_CMD{
     /* 抱闸输出控制 */
@@ -123,6 +127,7 @@ enum Phu_CMD{
     Gravity_Compensation        =   0x252A,
 };
 
+
 typedef struct Phu_Motor_SDO
 {
     u16 Can_Id;
@@ -136,6 +141,7 @@ typedef struct Phu_Motor_SDO
     u8 data[4];
 }Phu_Motor_SDO;
 
+
 typedef struct Phu_Motor_PDO
 {
     u16 Can_Id;
@@ -146,6 +152,7 @@ typedef struct Phu_Motor_PDO
     u8 data[8];
     
 }Phu_Motor_PDO;
+
 
 class Phu_Motor : private Robot_Hardware
 {
@@ -168,6 +175,8 @@ public:
     u32     sdo_config_delay = 0;
     u32     sdo_readdata_delay = 0;
     u16     Phu_ctlword;
+
+    u8      nmt_s = 0;
 
     /* 减速比 */
     int Motor_Reduction_Ratio = 0;
@@ -250,8 +259,7 @@ public:
      * @brief PHU电机
     */
     int Phu_Set_Angel(shared_ptr<Device_class> Device_P, float target_angel);
-    
-private:
+
     /**
      * @brief   SDO模式下的数据命令读写
      *  @param  Object_index     要读写的地址
@@ -261,6 +269,9 @@ private:
      *                           写入0为读取命令
     */
     int SDO_WR(shared_ptr<Device_class> Device_P, u16 Object_index, u8 Object_sub_index, int data, u8 data_len);
+    
+private:
+    
 
 
     int SDO_WR_R(shared_ptr<Device_class> Device_P, u16 Object_index, u8 Object_sub_index, int data, u8 data_len);

@@ -10,9 +10,10 @@
 #include <numeric>
 using namespace std;
 
+#define CHUNK_SIZE      900
+
 #define Berry_Head_Len  8
 #define W_File_Finish   0xFF
-#define CHUNK_SIZE      256
 #define DelayTime       500
 #define TimeCountMax    5
 

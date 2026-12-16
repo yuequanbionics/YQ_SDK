@@ -16,7 +16,7 @@
 #define Get_Msg_Can_Id(A) ({ ((u16 *)A)[0]; }) //获取数据帧的ID
 #define Get_Msg_CMD(A) ({ ((u8 *)A)[7]; })     //获取数据帧的CMD命令
 #define Get_Msg_Can_Data(A) ({ ((u8 *)A) + 6; }) //获取数据帧的 Data
-#define Get_Msg_Can_Data_Len(A) ({ ((u8 *)A)[2] - Head_Len; }) //获取数据帧的 Can_Data_Len
+#define Get_Msg_Can_Data_Len(A) ({ ((u16 *)A)[1] - Head_Len; }) //获取数据帧的 Can_Data_Len
 #define Get_Msg_Data_Len(A) ({ ((u16 *)A)[1]; }) //获取数据帧的 总长度
 #define Get_Msg_Data_Flag(A) ({ ((u16 *)A)[2]; }) //获取数据帧的 Flag
 

@@ -102,6 +102,14 @@ config:
     TX_DMA_STREAM: DMA1_Stream1
     RX_DMA_STREAM: DMA1_Stream0
 
+  Serial_8_DMA_Config: &Serial_8_DMA_Config
+    GPIO_AF: GPIO_AF8_UART8
+    Serial_interrupt: UART8_IRQn
+    TX_DMA: DMA_REQUEST_UART8_TX
+    RX_DMA: DMA_REQUEST_UART8_RX
+    TX_DMA_STREAM: DMA1_Stream1
+    RX_DMA_STREAM: DMA1_Stream0
+
   Serial_7_DMA_Config: &Serial_7_DMA_Config
     GPIO_AF: GPIO_AF11_UART7
     Serial_interrupt: UART7_IRQn
