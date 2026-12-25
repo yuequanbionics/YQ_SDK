@@ -2,10 +2,10 @@ config:
   cat_motor_device_config: &cat_motor_device_config
     <<: *Usr_Motor_Init_Config
     <<: *Self_10MM_Motor_default_config
-    Motor_AB_Mirror: false
+    Motor_AB_Mirror: true
     Current_Amplifier_Gain: 1
     DI_I_MAX: 1.0
-    Gear_Ratio: 22
+    Gear_Ratio: 135.375
 
   Motor_Config_Normal_0: &Motor_Config_Normal_0
     DeviceType: Motor_Device # Motor_Device IMU_Device Key_Device Switch_Board Custom_Device
@@ -30,7 +30,7 @@ config:
       <<: *Motor_Config_Normal_0
       DeviceConfig:
         <<: *cat_motor_device_config
-
+        
     - Name: Motor_4
       Id: 1
       <<: *Motor_Config_Normal_0

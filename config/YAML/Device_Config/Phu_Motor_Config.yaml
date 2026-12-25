@@ -34,6 +34,6 @@ config:
   Eyou_Motor_RHU14_config: &Eyou_Motor_RHU14_config
 
     Motor_Mod: CSP
-    Eyou_Motor_Set_Reduction_Ratio: 50
+    Eyou_Motor_Set_Reduction_Ratio: 50.0
     Ecvyou_Motor_dxfKp: 10240
-    Eyou_Motor_Encoder_Res: 524288.0
+    Eyou_Motor_Encoder_Res: 131072.0

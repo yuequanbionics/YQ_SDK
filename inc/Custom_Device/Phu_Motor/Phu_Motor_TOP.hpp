@@ -11,10 +11,13 @@
 #define Can_Id_Send_Offset          0x600
 #define Can_Id_Back_Offset          0x580
 #define R_T_A                       (float)57.29577
+#define pai2fenzhi1                 (float)0.159154
+#define two_pai                     (float)6.283185
 
 #define SDO_WR_Delayus              1000
 #define SDO_R_Delayus               100
 #define PDO_WR_Delayus              100
+#define check_cnt                   5000
 
 #define Phu_Custom_Motor_Device_Init  [](shared_ptr<Device_class> Device, YAML::Node *Node) -> int\
                             {\
@@ -59,6 +62,7 @@ enum Phu_Motor_Status{
 enum Phu_Motor_Mode{
     CSP = 0,
     CSF = 1,
+    MIT = 2,
 };
 
 
@@ -122,8 +126,22 @@ enum Phu_CMD{
     Mapping_Txpdo_entry_N3      =   0x1A03,
 
     Motor_Rated_Moment          =   0x2087,
+    Mit_Return_Combined_Data_1  =   0x2152,
+
+    MIT_Pos_Min                 =   0x2160,
+    MIT_Pos_Max                 =   0x2161,
+    MIT_Speed_Min               =   0x2162,
+    MIT_Speed_Max               =   0x2163,
+    MIT_Kp_Min                  =   0x2164,
+    MIT_Kp_Max                  =   0x2165,
+    MIT_Kd_Min                  =   0x2166,
+    MIT_Kd_Max                  =   0x2167,
+    MIT_F_Min                   =   0x2168,
+    MIT_F_Max                   =   0x2169,
+
     Read_Torque                 =   0x27BD,
     Save_Para                   =   0x2130,
+    /* 重力补偿 */
     Gravity_Compensation        =   0x252A,
 };
 
@@ -140,6 +158,19 @@ typedef struct Phu_Motor_SDO
     u8 Object_sub_index;
     u8 data[4];
 }Phu_Motor_SDO;
+
+
+typedef struct MIT_lIMIT
+{
+    uint8_t mit_get_s;
+    
+    double pos_min,      pos_max;
+    double speed_min,    speed_max;
+    double kp_min,       kp_max;
+    double kd_min,       kd_max;
+    double Force_min,    Force_max;
+
+}MIT_lIMIT;
 
 
 typedef struct Phu_Motor_PDO
@@ -179,11 +210,12 @@ public:
     u8      nmt_s = 0;
 
     /* 减速比 */
-    int Motor_Reduction_Ratio = 0;
+    float Motor_Reduction_Ratio = 0;
     /* 编码器输出分辨率 */
     float Encoder_Res = 0.0f;
 
     Phu_Motor_SDO Phu_Motor_SDO_Read;
+    MIT_lIMIT   MIT_lIMITs;
 
     int Get_Phu_Custom_Motor_Device_Data_From_Yaml_And_Init(shared_ptr<Device_class> Device, YAML::Node One_Node);
     int Phu_Custom_Motor_Top_Frame_Analyze(shared_ptr<Device_class> Device, volatile u8 *Can_Frame);
@@ -224,6 +256,9 @@ public:
     int Motor_CSF_Send(shared_ptr<Device_class> Device_P, float Rad, float Speed_Rad_S, float Force_N, float P_N_Rad, float D_N_Rad_s);
 
 
+    int Motor_MIT_Send(shared_ptr<Device_class> Device_P, float Rad, float Speed_Rad_S, float Force_N, float P_N_Rad, float D_N_Rad_s);
+
+
     /**
      * @brief PDO同步指令发送线程函数
     */
@@ -259,6 +294,7 @@ public:
      * @brief PHU电机
     */
     int Phu_Set_Angel(shared_ptr<Device_class> Device_P, float target_angel);
+
 
     /**
      * @brief   SDO模式下的数据命令读写
@@ -313,6 +349,9 @@ private:
 
 
     int Set_ReadData_PDO(shared_ptr<Device_class> Device_P);
+
+
+    int MIT_Limit_DataGet(shared_ptr<Device_class> Device_P);
 };
 
 

@@ -1,0 +1,22 @@
+config:
+  : &Run_Auto_Set_Id false
+  : &Auto_Set_Id_Save false
+  
+  Usr_Motor_Init_Config: &Usr_Motor_Init_Config
+    Save_All_Config: false 
+    Motor_EN_In_Init: true
+    Set_Zero_In_Init: false
+    Set_Config_In_Init: false
+    Set_Pid_Config_In_Init: false
+    Motor_Cal_In_Init: false
+
+  Eyou_Motor_RHU17_config: &Eyou_Motor_RHU17_config # Motor_Mod: CSP
+    Eyou_Motor_Set_Reduction_Ratio: 100
+    Ecvyou_Motor_dxfKp: 10240
+    Eyou_Motor_Encoder_Res: 524288.0
+
+  Eyou_Motor_RHU14_config: &Eyou_Motor_RHU14_config # Motor_Mod: CSP
+    Eyou_Motor_Set_Reduction_Ratio: 100
+    Ecvyou_Motor_dxfKp: 10240
+    Eyou_Motor_Encoder_Res: 524288.0
+

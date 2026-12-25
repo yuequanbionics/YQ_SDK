@@ -687,7 +687,7 @@ EOF
         # 上 ROS, 20.04 编出来后在 22.04 上跑不了, 24.04 正常, 用 22.04 编出来理论上 24.04 也能用, 但不支持 20.04, 故上 ROS 选 2
         echo "1" | ./Tool.sh Dmake
 
-        conda run -n sdk --no-capture-output python ./script/python/Tool/build_out.py
+        conda run -n sdk --no-capture-output python ./script/python/Tool/build_out/main.py
         ;;
 
     OTA)

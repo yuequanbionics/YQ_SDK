@@ -207,7 +207,7 @@ void Eyou_Thread(void) {
         Lower_Limbs_Motor_Waist_Roll_Ctl->Eyou_Get_Status(Lower_Limbs_Motor_Waist_Roll);
         usleep(10000);
         Lower_Limbs_Motor_Waist_Yaw_Ctl->Eyou_Get_Status(Lower_Limbs_Motor_Waist_Yaw);
-        usleep(100000);
+        usleep(1000000);
     }
 }
 
@@ -623,13 +623,13 @@ int hardware_init(const string& ADDR, const string& Config)
         // Lower_Limbs_Motor_Hip_Ctl       ->Send_MIT_PD_Control_Data(Lower_Limbs_Motor_Hip,           W_Bot_OD_Set.Eyou_Hip   , Eyou_Speed, 1, Eyou_Acc, Eyou_Dec);
         // Lower_Limbs_Motor_Ankel_Ctl     ->Send_MIT_PD_Control_Data(Lower_Limbs_Motor_Ankel,         W_Bot_OD_Set.Eyou_Ankel , Eyou_Speed, 1, Eyou_Acc, Eyou_Dec);
 
-        // Lower_Limbs_Motor_Waist_Yaw_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Waist_Yaw, &W_Bot_OD_Get.Eyou_Yaw, &Eyou_Speed, &qqqq);
-        // printf("%f\r\n", W_Bot_OD_Get.Eyou_Yaw);
-        // usleep(500000);
-        // Lower_Limbs_Motor_Knee_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Knee, &W_Bot_OD_Get.Eyou_Knee, &Eyou_Speed, &qqqq);
-        // Lower_Limbs_Motor_Waist_Roll_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Waist_Roll, &W_Bot_OD_Get.Eyou_Roll, &Eyou_Speed, &qqqq);
-        // Lower_Limbs_Motor_Hip_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Hip, &W_Bot_OD_Get.Eyou_Hip, &Eyou_Speed, &qqqq);
-        // Lower_Limbs_Motor_Ankel_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Ankel, &W_Bot_OD_Get.Eyou_Ankel, &Eyou_Speed, &qqqq);
+        Lower_Limbs_Motor_Waist_Yaw_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Waist_Yaw, &W_Bot_OD_Get.Eyou_Yaw, &Eyou_Speed, &qqqq);
+        printf("%f\r\n", W_Bot_OD_Get.Eyou_Yaw);
+        usleep(500000);
+        Lower_Limbs_Motor_Knee_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Knee, &W_Bot_OD_Get.Eyou_Knee, &Eyou_Speed, &qqqq);
+        Lower_Limbs_Motor_Waist_Roll_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Waist_Roll, &W_Bot_OD_Get.Eyou_Roll, &Eyou_Speed, &qqqq);
+        Lower_Limbs_Motor_Hip_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Hip, &W_Bot_OD_Get.Eyou_Hip, &Eyou_Speed, &qqqq);
+        Lower_Limbs_Motor_Ankel_Ctl->Get_Motor_FB_Data(Lower_Limbs_Motor_Ankel, &W_Bot_OD_Get.Eyou_Ankel, &Eyou_Speed, &qqqq);
 
         // usleep(1000);
 

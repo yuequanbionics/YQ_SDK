@@ -110,7 +110,49 @@ config:
     Motor_Mod: Motor_MIT_Control
     Motor_Heart_Beat: 0
     Motor_Pole_Pairs: 1
-    Motor_AB_Mirror: true        # 正常: 自研电机 true, 铭志 false; [M0 + 自研] 需要置 false, [自研 22mm 人工肌肉] false
+    Motor_AB_Mirror: true        # 正常: 自研电机 true, 铭志 false; [M0 + 自研] 需要置 false
+    Motor_current_sample_offset: 10
+
+    MD_K: 20
+    Dead_Time: 1
+    V_IC_MU_FORCE: 200
+    IC_MU_SPEED: 1
+    V_rated: 400
+
+    DI_I_MAX: 1.0                 
+    I_Hardware_Max: 2
+    Current_Amplifier_Gain: 15      # [M0 需要置 1]
+    Motor_CMD_I_To_Force_K: 1.0
+    Ceil_Temperature_Alarm_Th: 70   # 电机过温告警阈值
+    Ceil_Temperature_Protect_Th: 90 # 电机过温保护阈值
+    NTC_Bx: 4334                    # 热敏电阻 B 值
+    NTC_Rp: 100000                  # 热敏电阻阻值 单位欧姆 Ω
+
+    Gear_Ratio: 54
+    Gear_multiple: 10
+
+    #Pid_Config
+    Electricity_D_P: 200000
+    Electricity_D_I: 20000
+    Electricity_D_OUT_MAX: 0.90
+    Electricity_D_Integration_MAX: 0.90
+    Electricity_Q_P: 200000
+    Electricity_Q_I: 20000
+    Electricity_Q_OUT_MAX: 0.90
+    Electricity_Q_Integration_MAX: 0.90
+
+
+  Self_22MM_Motor_default_config: &Self_22MM_Motor_default_config
+    <<: *Init_Config 
+    
+    #Zero
+    Motor_Set_Zero_Offest: 0.0
+
+    #Config
+    Motor_Mod: Motor_MIT_Control
+    Motor_Heart_Beat: 0
+    Motor_Pole_Pairs: 1
+    Motor_AB_Mirror: false  
     Motor_current_sample_offset: 10
 
     MD_K: 20

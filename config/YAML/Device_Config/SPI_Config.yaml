@@ -1,0 +1,52 @@
+config:
+  # 多条总线可以共用这份配置。收发接口按 8 位双线全双工工作，片选交给 GPIO
+  SPI_Init_Default: &SPI_Init_Default
+    SPI_Mode: SPI_MODE_MASTER
+    SPI_Direction: SPI_DIRECTION_2LINES
+    SPI_DataSize: SPI_DATASIZE_8BIT
+    SPI_CLKPolarity: SPI_POLARITY_LOW
+    SPI_CLKPhase: SPI_PHASE_1EDGE
+    SPI_NSS: SPI_NSS_SOFT
+    SPI_BaudRatePrescaler: SPI_BAUDRATEPRESCALER_64
+    SPI_FirstBit: SPI_FIRSTBIT_MSB
+    SPI_TIMode: SPI_TIMODE_DISABLE
+    SPI_CRCCalculation: SPI_CRCCALCULATION_DISABLE
+    SPI_CRCPolynomial: 0
+    SPI_CRCLength: SPI_CRC_LENGTH_DATASIZE
+    SPI_NSSPMode: SPI_NSS_PULSE_DISABLE
+    SPI_NSSPolarity: SPI_NSS_POLARITY_LOW
+    SPI_FifoThreshold: SPI_FIFO_THRESHOLD_01DATA
+    SPI_TxCRCInitializationPattern: SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN
+    SPI_RxCRCInitializationPattern: SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN
+    SPI_MasterSSIdleness: SPI_MASTER_SS_IDLENESS_00CYCLE
+    SPI_MasterInterDataIdleness: SPI_MASTER_INTERDATA_IDLENESS_00CYCLE
+    SPI_MasterReceiverAutoSusp: SPI_MASTER_RX_AUTOSUSP_DISABLE
+    SPI_MasterKeepIOState: SPI_MASTER_KEEP_IO_STATE_ENABLE
+    SPI_IOSwap: SPI_IO_SWAP_DISABLE
+
+SPI_S:
+  - SPI_Instance: 1
+    SPI_EN: false
+    SPI_Init: *SPI_Init_Default
+    SPI_GPIOConfig:
+      SCK:
+        GPIO_Port: null
+        GPIO_Pin: null
+        GPIO_Mode: GPIO_MODE_AF_PP
+        GPIO_Pull: GPIO_NOPULL
+        GPIO_Speed: GPIO_SPEED_FREQ_VERY_HIGH
+        GPIO_Alternate: null
+      MOSI:
+        GPIO_Port: null
+        GPIO_Pin: null
+        GPIO_Mode: GPIO_MODE_AF_PP
+        GPIO_Pull: GPIO_NOPULL
+        GPIO_Speed: GPIO_SPEED_FREQ_VERY_HIGH
+        GPIO_Alternate: null
+      MISO:
+        GPIO_Port: null
+        GPIO_Pin: null
+        GPIO_Mode: GPIO_MODE_AF_PP
+        GPIO_Pull: GPIO_NOPULL
+        GPIO_Speed: GPIO_SPEED_FREQ_VERY_HIGH
+        GPIO_Alternate: null

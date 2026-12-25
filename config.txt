@@ -16,33 +16,6 @@ ENABLE=1
 [Project]
 ENABLE=1
 
-[Project/Demo]
-ENABLE=1
-
-[Project/Demo/Switch_Boards]
-ENABLE=1
-
-[Project/Demo/Switch_Boards/Swtich_Board]
-ENABLE=1
-
-[Project/Demo/Switch_Boards/Swtich_Board/ADC_Demo]
-ENABLE=1
-
-[Project/Demo/Switch_Boards/Swtich_Board/ADC_Demo/ADC_N]
-ENABLE=1
-ENABLE_Switch_Board_ADC_N_Demo=ON
-ENABLE_Switch_Board_ADC_N_Demo_Debug=OFF
-
-[Project/Demo/Switch_Boards/Swtich_Board/ADC_Demo/ADC_S]
-ENABLE=1
-ENABLE_Switch_Board_ADC_S_Demo=ON
-ENABLE_Switch_Board_ADC_S_Demo_Debug=OFF
-
-[Project/Demo/Switch_Boards/Swtich_Board/GPIO_Demo]
-ENABLE=1
-ENABLE_Switch_Board_GPIO_Demo=ON
-ENABLE_Switch_Board_GPIO_Demo_Debug=OFF
-
 [Project/IO_Board]
 ENABLE=1
 ENABLE_IO_Board=ON
@@ -50,14 +23,6 @@ ENABLE_IO_Board_Debug=OFF
 
 [Project/IO_Board/out]
 ENABLE=1
-
-[Project/Motor_Update]
-ENABLE=1
-
-[Project/Motor_Update/Update]
-ENABLE=1
-ENABLE_Motor_Update=ON
-ENABLE_Motor_Update_Debug=OFF
 
 [Project/W_Bot]
 ENABLE=1
@@ -102,6 +67,14 @@ ENABLE=1
 ENABLE=1
 ENABLE_X_hand_control_demo=ON
 ENABLE_X_hand_control_demo_Debug=OFF
+
+[Project/Y_Bot]
+ENABLE=1
+
+[Project/Y_Bot/out]
+ENABLE=1
+ENABLE_Y_Bot_Out=ON
+ENABLE_Y_Bot_Out_Debug=OFF
 
 [Project/Y_Hand]
 ENABLE=1

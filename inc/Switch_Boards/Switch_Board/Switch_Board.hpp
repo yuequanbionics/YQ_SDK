@@ -2,6 +2,7 @@
 #define switch_Board_H_
 #include "HARDWARE_TOP.hpp"
 #include "Serial.hpp"
+#include "SPI.hpp"
 #include "FD_Can.hpp"
 #include "GPIO.hpp"
 #include "Timer.hpp"
@@ -40,6 +41,7 @@ public:
     Timer   Timers;
     ADC     ADCs;
     Berry   Berrys;
+    SPI     SPIs;
     
     int Get_Main_B_Device_Data_From_Yaml_And_Init(shared_ptr<Device_class> Device, YAML::Node One_Node);
     int Main_B_Top_Frame_Analyze(volatile u8 *Can_Frame);
@@ -57,7 +59,8 @@ enum Main_B_CMD_Data_Enum
     Main_CMD_GPIO_CONTROL,
     Main_CMD_ADC_CONFIG,
     Main_CMD_ADC_DATA,
-    Main_CMD_Berry
+    Main_CMD_Berry,
+    Main_CMD_SPI_CONFIG
 };
 
 #endif
